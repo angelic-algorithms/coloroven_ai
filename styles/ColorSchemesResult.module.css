@@ -238,19 +238,30 @@
   transition: transform 0.15s ease;
 }
 
+.swatch:hover,
+.swatch:focus-visible {
+  z-index: 5;
+}
+
 .swatch:hover {
   transform: scale(1.1);
 }
 
+/* Pill sits above neighbouring swatches so wrapped rows never cover the hex */
 .swatchLabel {
   position: absolute;
-  bottom: -1.4rem;
+  top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: var(--ink-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--oven-charcoal);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--cream);
   white-space: nowrap;
+  pointer-events: none;
   opacity: 0;
   transition: opacity 0.15s ease;
 }
