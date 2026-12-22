@@ -4,12 +4,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import ColorOvenPicker from '../components/ColorOvenPicker';
 import ColorSchemesResult from '../components/ColorSchemesResult';
 import { getReadableTextColor } from '../utils/colorUtils';
+import { usePageTint } from '../utils/useViewport';
 import styles from '../styles/App.module.css';
 
 export default function Home() {
   const [color, setColor] = useState('#FF7A45');
   const [step, setStep] = useState('pick'); // 'pick' | 'cooked'
   const onColor = getReadableTextColor(color);
+  usePageTint(color);
 
   return (
     <>

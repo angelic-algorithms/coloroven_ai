@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #ffffff;
   color: #000000;
   padding: 20px;
@@ -235,3 +236,33 @@
   display: none;
 }
 
+.videoContainer {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  touch-action: none; /* Let a finger drag pick a color instead of scrolling */
+}
+
+/* Short viewports (iPhone Duo): clear the top bar and keep COOK near the video */
+@media (max-height: 640px) {
+  .container {
+    padding-top: 96px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .cameraView {
+    width: auto;
+    max-width: 100%;
+    max-height: 45vh;
+    max-height: 45dvh;
+  }
+}
