@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import ColorWheel from '@uiw/react-color-wheel';
 import { hexToHsl, hslToHex } from '../utils/colorUtils';
+import { COMPACT_HEIGHT, useMediaQuery } from '../utils/useViewport';
 import OvenKnob from './OvenKnob';
 import styles from '../styles/ColorOvenPicker.module.css';
 
@@ -14,6 +15,7 @@ export default function ColorOvenPicker({ color, onChange, onCook }) {
   const [isCooking, setIsCooking] = useState(false);
   const cookTimeoutRef = useRef(null);
   const hsl = hexToHsl(color);
+  const wheelSize = useMediaQuery(COMPACT_HEIGHT) ? 190 : 220;
 
   useEffect(() => () => clearTimeout(cookTimeoutRef.current), []);
 
@@ -95,7 +97,7 @@ export default function ColorOvenPicker({ color, onChange, onCook }) {
           >
             <div className={styles.doorBezel}>
               <div className={styles.wheelWell}>
-                <ColorWheel color={color} onChange={handleWheelChange} width={220} height={220} />
+                <ColorWheel color={color} onChange={handleWheelChange} width={wheelSize} height={wheelSize} />
               </div>
             </div>
           </div>

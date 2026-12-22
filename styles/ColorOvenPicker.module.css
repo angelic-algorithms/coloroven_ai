@@ -8,6 +8,15 @@
   margin: 0 auto;
 }
 
+/* iPhone Duo open in portrait (669px) and small tablets: oven beside a narrower manual */
+@media (min-width: 640px) {
+  .layout {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
 @media (min-width: 920px) {
   .layout {
     flex-direction: row;
@@ -15,6 +24,18 @@
     justify-content: center;
     gap: 4.5rem;
     padding: 2rem 0;
+  }
+}
+
+/* iPhone Duo open in landscape: one item per half, so the crease falls in the gutter */
+@media (min-width: 860px) and (max-width: 1080px) and (max-height: 640px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 3rem;
+    padding: 0;
   }
 }
 
@@ -366,4 +387,84 @@
   font-size: 0.75rem;
   font-style: italic;
   color: var(--ink-soft);
+}
+
+/* ---------- Touch and short viewports ---------- */
+
+@media (pointer: coarse) {
+  /* Below 16px, iOS Safari zooms the page when the field is focused */
+  .ledInput {
+    font-size: 1rem;
+  }
+
+  .surpriseButton {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-height: 640px) {
+  .ovenFrame {
+    padding: 12px 18px 16px;
+    gap: 10px;
+  }
+
+  .ledDisplay {
+    padding: 6px 12px;
+  }
+
+  .doorBezel {
+    padding: 7px;
+  }
+
+  .wheelWell {
+    padding: 10px;
+  }
+
+  .doorHandle {
+    height: 8px;
+  }
+
+  .knobRow {
+    padding: 6px 0 0;
+  }
+
+  .surpriseWrap {
+    gap: 3px;
+  }
+}
+
+/* iPhone Duo closed and turned sideways, and other phones in landscape: a wide
+   oven, with the door on the left and every control on the right */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 480px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .ovenFrame {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 28px;
+    width: 540px;
+    max-width: 100%;
+    padding: 14px 24px 14px 18px;
+  }
+
+  .doorGlow {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .controlPanel,
+  .knobRow,
+  .actionRow {
+    grid-column: 2;
+  }
+
+  .doorHandle {
+    display: none;
+  }
 }

@@ -16,7 +16,7 @@ function clampAngle(angle) {
   return angle;
 }
 
-export default function OvenKnob({ value, min, max, onChange, label, accent, size = 60 }) {
+export default function OvenKnob({ value, min, max, onChange, label, accent }) {
   const knobRef = useRef(null);
   const draggingRef = useRef(false);
 
@@ -70,7 +70,7 @@ export default function OvenKnob({ value, min, max, onChange, label, accent, siz
   };
 
   return (
-    <div className={styles.wrap} style={{ width: size, height: size }}>
+    <div className={styles.wrap}>
       <div
         ref={knobRef}
         className={styles.knob}
