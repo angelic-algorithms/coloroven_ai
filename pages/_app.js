@@ -1,16 +1,21 @@
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../styles/globals.css';
 
-const display = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+// Kept in the project so builds never depend on Google Fonts. Both are variable
+// fonts (Latin characters only), so one file covers every weight in its range.
+const display = localFont({
+  src: [
+    { path: '../public/fonts/fraunces-latin.woff2', weight: '500 700', style: 'normal' },
+    { path: '../public/fonts/fraunces-italic-latin.woff2', weight: '500 700', style: 'italic' },
+  ],
   variable: '--font-display',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const body = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const body = localFont({
+  src: '../public/fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-body',
 });
 
